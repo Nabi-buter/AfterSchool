@@ -4,7 +4,8 @@
 
 - 공략 가능 캐릭터 3명: **윤하린**(소꿉친구·육상부), **한서윤**(학생회 부회장·선도부장), **차유리**(전학생·피아노)
 - 엔딩 7개: 캐릭터별 해피 엔딩 3개, 우정 엔딩 3개, 노멀 엔딩 1개
-- 대사·나레이션 약 1,000줄, 선택지 경로 5만여 개
+- 대사·나레이션 약 1,170줄, 선택지 경로 8만여 개
+- 캐릭터 설정과 필요한 표정 목록: [docs/characters.md](docs/characters.md)
 
 ## 실행
 
@@ -56,7 +57,7 @@ public/characters/<id>/<표정>.webp
 원본 전신 그림에서 다시 만들 때는 `art-src/original/<id>.jpg`를 바꾸고 `characters.json`의 좌표를 맞춘 다음 `npm run sprites`를 실행합니다.
 
 **배경**: `public/bg/<이름>.jpg`(시간대별로 다르면 `<이름>_evening.jpg` 등)를 넣으면 SVG 임시 배경 대신 쓰입니다. 시간대 전용 이미지가 없으면 CSS 필터로 색감을 입힙니다.
-배경 이름: `classroom` `hallway` `stairwell` `rooftop` `annex` `clubroom` `darkroom` `musicroom` `council` `riverside` `street` `gate` `myroom` `festival` `hospital`
+배경 이름: `classroom` `hallway` `track` `stairwell` `rooftop` `annex` `clubroom` `darkroom` `musicroom` `council` `riverside` `street` `gate` `myroom` `festival` `hospital`
 
 ## 시나리오 문법
 

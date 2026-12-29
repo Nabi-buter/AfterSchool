@@ -109,6 +109,16 @@ const SCENES: Record<string, (t: Time) => string> = {
     <path d="M 0 300 L 1280 300" stroke="#5f6a6a" stroke-width="6"/>
     <g stroke="#5f6a6a" stroke-width="1.2" opacity=".55">${Array.from({ length: 64 }, (_, i) => `<line x1="${i * 20 - 300}" y1="300" x2="${i * 20 - 40}" y2="560"/><line x1="${i * 20}" y1="300" x2="${i * 20 - 260}" y2="560"/>`).join('')}</g>`,
 
+  track: (t) => `
+    <rect width="1280" height="720" fill="url(#sky)"/>${clouds(t, 90)}
+    <path d="M 0 250 L 1280 230 L 1280 330 L 0 350 Z" fill="#8a8f9c"/>
+    ${Array.from({ length: 6 }, (_, r) => `<path d="M 0 ${262 + r * 15} L 1280 ${242 + r * 15}" stroke="#6d7280" stroke-width="3"/>`).join('')}
+    ${Array.from({ length: 70 }, (_, i) => `<circle cx="${(i * 37) % 1280}" cy="${270 + ((i * 53) % 70)}" r="5" fill="hsl(${(i * 47) % 360} 45% 60%)" opacity=".8"/>`).join('')}
+    <path d="M 0 350 L 1280 330 L 1280 720 L 0 720 Z" fill="#c0573f"/>
+    ${Array.from({ length: 8 }, (_, i) => `<path d="M 0 ${380 + i * 48 + i * i * 3} L 1280 ${358 + i * 50 + i * i * 3}" stroke="#f4ece4" stroke-width="${2 + i * 0.6}" opacity=".9"/>`).join('')}
+    <path d="M 900 340 L 1000 720" stroke="#f4ece4" stroke-width="6"/>
+    <rect x="1040" y="150" width="200" height="90" fill="#2a2d36" stroke="#555" stroke-width="4"/><text x="1140" y="205" text-anchor="middle" font-size="30" fill="#ffd36a" font-weight="700">400M</text>`,
+
   annex: (t) => `
     <rect width="1280" height="720" fill="url(#sky)"/>${clouds(t, 110)}
     <rect x="160" y="170" width="960" height="430" fill="#c9b9a0" stroke="#8a7860" stroke-width="4"/>
