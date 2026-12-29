@@ -30,6 +30,7 @@ const vn = new VN(document.getElementById('app')!, {
     { id: 'harin_friend', title: '나란히 걷는 길', hint: '하린 — 조금 모자랐던 마음' },
     { id: 'seoyun_friend', title: '부회장님의 서명', hint: '서윤 — 조금 모자랐던 마음' },
     { id: 'yuri_friend', title: '편지 한 장', hint: '유리 — 조금 모자랐던 마음' },
+    { id: 'together', title: '방과 후의 사진부', hint: '세 사람 모두와 가까워졌을 때, 비 오는 금요일에' },
     { id: 'normal', title: '남겨진 오후', hint: '누구의 손도 잡지 않았을 때' },
   ],
 });

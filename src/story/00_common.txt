@@ -771,10 +771,18 @@ minjae: 셋. 구관 음악실 피아노, 오늘 오후에 반출한대. 철거 �
 @wait 300
 방과 후. 우산을 들고 교실을 나섰다. 몸은 하나고, 오늘은 한 곳밖에 갈 수 없다.
 ……어디로 가야 할까.
+@set all3 0
+@if harin < 3 fri_choose
+@if seoyun < 3 fri_choose
+@if yuri < 3 fri_choose
+@set all3 1
+그런데 문득, 세 사람의 얼굴이 한꺼번에 떠올랐다. 계단의 하린, 학생회실의 서윤, 음악실의 유리. 셋 다 지금, 혼자일 것이다.
+# fri_choose
 @choice
 * 하린을 찾으러 간다 -> fri_harin
 * 학생회실로 간다 -> fri_seoyun
 * 구관 음악실로 간다 -> fri_yuri
+* 세 사람 모두에게 문자를 보낸다 — "동아리실로 와 줄래?" -> true_route | ?all3==1
 
 # fri_harin
 @if harin >= 5 harin_route
