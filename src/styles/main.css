@@ -191,3 +191,17 @@ html, body { margin: 0; height: 100%; background: #0b0a10; overflow: hidden; use
 
 .toast { position: absolute; top: 24px; left: 50%; translate: -50% -10px; padding: 9px 22px; border-radius: 999px; background: rgba(20,16,30,.9); border: 1px solid rgba(255,200,170,.3); font-size: 14px; opacity: 0; transition: opacity .3s, translate .3s; pointer-events: none; }
 .toast.show { opacity: 1; translate: -50% 0; }
+
+/* 고른 적 있는 선택지 */
+.choices button.picked { color: #d9cfc4; border-color: rgba(255, 200, 180, .18); }
+.choices button.picked::before { content: '✓'; margin-right: 10px; font-size: 15px; color: #9fd0ff; opacity: .8; }
+
+/* 호감도 변화 표시 */
+.heart-pop {
+  position: absolute; right: 48px; top: calc(40px + var(--i) * 44px); padding: 7px 16px; border-radius: 999px;
+  font: 600 16px var(--ui); color: var(--c); background: rgba(20, 14, 30, .82); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent);
+  pointer-events: none; animation: heartPop 2.2s ease both;
+}
+@keyframes heartPop { 0% { opacity: 0; translate: 0 8px; } 15%, 75% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -10px; } }
+
+.end-new { display: inline-block; margin-left: 10px; padding: 2px 8px; border-radius: 6px; font-size: .7em; letter-spacing: .1em; background: var(--accent); color: #2a1a20; vertical-align: middle; }

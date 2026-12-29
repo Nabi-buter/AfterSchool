@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "check": "esbuild scripts/check-story.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.cache/check-story.mjs && node node_modules/.cache/check-story.mjs",
+    "balance": "esbuild scripts/balance.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.cache/balance.mjs && node node_modules/.cache/balance.mjs",
     "sprites": "python3 art-src/process.py"
   },
   "dependencies": {

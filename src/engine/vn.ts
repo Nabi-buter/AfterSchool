@@ -10,8 +10,9 @@ export interface Config {
   bgm: number;
   sfx: number;
   skipUnread: boolean;
+  showAffection: boolean; // 선택 후 호감도 변화 표시
 }
-const DEFAULT_CFG: Config = { textSpeed: 32, autoDelay: 1400, bgm: 0.6, sfx: 0.7, skipUnread: false };
+const DEFAULT_CFG: Config = { textSpeed: 32, autoDelay: 1400, bgm: 0.6, sfx: 0.7, skipUnread: false, showAffection: false };
 
 interface SpriteState { id: string; expr: string; pos: string }
 export interface GameState {
@@ -24,7 +25,7 @@ export interface GameState {
   chapter: string;
 }
 interface SaveData { state: GameState; date: number; text: string; chapter: string; bg: { name: string; time: string } }
-interface Global { endings: string[]; seen: number[] }
+interface Global { endings: string[]; seen: number[]; chosen?: string[] }
 
 const LS = {
   cfg: 'as_cfg',
@@ -194,6 +195,11 @@ export class VN {
         return;
       }
       if (this.modalOpen || !this.inGame) return;
+      if (/^[1-9]$/.test(e.key)) {
+        const btn = this.stage.querySelectorAll<HTMLButtonElement>('.choices button')[Number(e.key) - 1];
+        if (btn) btn.click();
+        return;
+      }
       if (e.key === 'Control') {
         this.ctrl = true;
         this.kickSkip();
@@ -393,9 +399,10 @@ export class VN {
         this.skip = false;
         this.auto = false;
         this.syncQuick();
-        const opt = await this.choose(c.opts, g);
+        const opt = await this.choose(c.opts, g, pc);
         if (!this.alive(g) || !opt) return;
         for (const e of opt.effects) this.st.vars[e.v] = (this.st.vars[e.v] ?? 0) + e.n;
+        if (this.cfg.showAffection) this.affectionPop(opt.effects);
         this.log.push({ who: '▷', text: opt.text, color: '#9fd0ff' });
         if (opt.target) this.st.pc = labels[opt.target];
         break;
@@ -562,21 +569,40 @@ export class VN {
   }
 
   // ───────────────────────── 선택지 ─────────────────────────
-  private choose(opts: ChoiceOpt[], g: number): Promise<ChoiceOpt | null> {
+  private choose(opts: ChoiceOpt[], g: number, pc: number): Promise<ChoiceOpt | null> {
     const box = $('.choices', this.stage);
     const avail = opts.filter((o) => !o.cond || test(this.st.vars[o.cond.v] ?? 0, o.cond.op, o.cond.n));
     return new Promise((resolve) => {
       box.innerHTML = '';
+      const chosen = (this.global.chosen ??= []);
       avail.forEach((o, i) => {
-        const b = h(`<button style="--i:${i}">${esc(this.fmt(o.text))}</button>`);
+        const key = `${pc}:${o.text}`;
+        const picked = chosen.includes(key);
+        const b = h(`<button style="--i:${i}" class="${picked ? 'picked' : ''}" ${picked ? 'title="전에 고른 선택지"' : ''}>${esc(this.fmt(o.text))}</button>`);
         b.addEventListener('click', (e) => {
           e.stopPropagation();
           audio.sfx('select');
           box.innerHTML = '';
+          if (!picked) {
+            chosen.push(key);
+            store(LS.global, this.global);
+          }
           resolve(this.alive(g) ? o : null);
         });
         box.appendChild(b);
       });
+    });
+  }
+
+  private affectionPop(effects: { v: string; n: number }[]) {
+    const ups = effects.filter((e) => e.n > 0 && this.opt.speakers[e.v]?.sprite);
+    if (!ups.length) return;
+    audio.sfx('heart');
+    ups.forEach((e, i) => {
+      const sp = this.opt.speakers[e.v];
+      const el = h(`<div class="heart-pop" style="--c:${sp.color};--i:${i}">♥ ${esc(sp.name)}${e.n > 1 ? ' ♥' : ''}</div>`);
+      this.stage.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
     });
   }
 
@@ -648,7 +674,8 @@ export class VN {
 
   // ───────────────────────── 엔딩 ─────────────────────────
   private async ending(id: string, title: string, g: number) {
-    if (!this.global.endings.includes(id)) {
+    const isNew = !this.global.endings.includes(id);
+    if (isNew) {
       this.global.endings.push(id);
       store(LS.global, this.global);
     }
@@ -658,7 +685,7 @@ export class VN {
     const info = this.opt.endings.find((e) => e.id === id);
     const idx = this.opt.endings.findIndex((e) => e.id === id) + 1;
     const scr = h(`<div class="ending-screen">
-      <div class="end-label">ENDING ${String(idx).padStart(2, '0')}</div>
+      <div class="end-label">ENDING ${String(idx).padStart(2, '0')}${isNew ? ' <span class="end-new">NEW</span>' : ''}</div>
       <div class="end-title">${esc(title || info?.title || '')}</div>
       <div class="end-sub">${this.global.endings.length} / ${this.opt.endings.length} 엔딩 달성</div>
       <div class="end-hint">화면을 누르면 타이틀로 돌아갑니다</div>
@@ -889,6 +916,7 @@ export class VN {
       <label>배경음 <input type="range" min="0" max="1" step="0.05" data-k="bgm" value="${c.bgm}"></label>
       <label>효과음 <input type="range" min="0" max="1" step="0.05" data-k="sfx" value="${c.sfx}"></label>
       <label class="check"><input type="checkbox" data-k="skipUnread" ${c.skipUnread ? 'checked' : ''}> 읽지 않은 문장도 스킵</label>
+      <label class="check"><input type="checkbox" data-k="showAffection" ${c.showAffection ? 'checked' : ''}> 선택 후 호감도 변화 표시</label>
       <label class="check"><input type="checkbox" data-k="fullscreen" ${document.fullscreenElement ? 'checked' : ''}> 전체 화면</label>
       <button class="close-btn" data-close>닫기</button>`,
       () => store(LS.cfg, this.cfg),
@@ -902,6 +930,7 @@ export class VN {
           return;
         }
         if (k === 'skipUnread') c.skipUnread = inp.checked;
+        else if (k === 'showAffection') c.showAffection = inp.checked;
         else if (k === 'textSpeed') c.textSpeed = 80 - Number(inp.value);
         else (c as unknown as Record<string, number>)[k] = Number(inp.value);
         audio.setVolumes(c.bgm, c.sfx);
