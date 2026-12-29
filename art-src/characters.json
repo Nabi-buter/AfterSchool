@@ -1,0 +1,6 @@
+{
+  "harin":   { "head_top": 35, "chin": 280, "face_x": 492, "cheeks": [[450, 232], [530, 214]], "variants": { "blush": "blush", "shy": "shy", "dark": "dark" } },
+  "seoyun":  { "head_top": 45, "chin": 282, "face_x": 485, "cheeks": [[445, 232], [530, 222]], "variants": { "blush": "blush", "shy": "shy", "dark": "dark" } },
+  "yuri":    { "head_top": 25, "chin": 250, "face_x": 490, "cheeks": [[460, 222], [525, 212]], "variants": { "blush": "blush", "shy": "shy", "dark": "dark" } },
+  "teacher": { "head_top": 225, "chin": 405, "face_x": 510, "cheeks": [[482, 366], [540, 360]], "variants": { "dark": "dark" } }
+}

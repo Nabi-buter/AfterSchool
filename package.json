@@ -1,0 +1,22 @@
+{
+  "name": "afterschool-sunset",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check": "esbuild scripts/check-story.ts --bundle --platform=node --format=esm --log-level=error --outfile=node_modules/.cache/check-story.mjs && node node_modules/.cache/check-story.mjs",
+    "sprites": "python3 art-src/process.py"
+  },
+  "dependencies": {
+    "@fontsource/gowun-batang": "^6.0.1",
+    "pretendard": "^1.3.9"
+  },
+  "devDependencies": {
+    "typescript": "5.7",
+    "vite": "^6.4.6"
+  }
+}
